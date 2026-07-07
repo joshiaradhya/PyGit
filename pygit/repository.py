@@ -85,3 +85,74 @@ class GitRepository:
             return dir_path
 
         return None
+
+    def repo_file(self, *path, mkdir=False):
+        parent = self.repo_dir (
+            *path[:-1],
+            mkdir=mkdir
+        )
+        if parent is None:
+            return None
+        return self.repo_path(*path)
+
+    def repo_find(path=".", required=True):
+        path = Path(path).resolve()
+        while True:
+            if (path / ".git").is_dir():
+                return GitRepository(path)
+            parent = path.parent
+            if parent == path:
+                if required:
+                    raise RepositoryError(
+                        "No Git repository found."
+                    )
+                return None
+            path = parent
+
+    def repo_create(path):
+        repo = GitRepository(path, force=True)
+
+        if repo.worktree.exists():
+            if not repo.worktree.is_dir():
+                raise RepositoryError(
+                    f"{repo.worktree} is not a directory."
+                )
+        else:
+            repo.worktree.mkdir(parents=True)
+
+        repo.repo_dir(mkdir=True)
+        repo.repo_dir("branches", mkdir=True)
+        repo.repo_dir("objects", mkdir=True)
+        repo.repo_dir("refs", "tags", mkdir=True)
+        repo.repo_dir("refs", "heads", mkdir=True)
+
+        with repo.repo_file("description").open(
+                "w",
+                encoding="utf-8"
+        ) as f:
+            f.write(
+                "Unnamed repository; edit this file "
+                "to name the repository.\n"
+            )
+
+        with repo.repo_file("HEAD").open(
+                "w",
+                encoding="utf-8"
+        ) as f:
+            f.write("ref: refs/heads/main\n")
+
+        return repo
+
+    def repo_default_config(self):
+        config = configparser.ConfigParser()
+
+        config.add_section("core")
+
+        core = config["core"]
+
+        core["repositoryformatversion"] = "0"
+        core["filemode"] = "false"
+        core["bare"] = "false"
+
+        return config
+
