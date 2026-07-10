@@ -1,30 +1,35 @@
 <img width="1983" height="793" alt="image" src="https://github.com/user-attachments/assets/b3bd9f19-9fd9-489d-8610-d069fa6c9981" />
-# pygit
 
-A lightweight Git implementation built from scratch in Python for learning how version control systems work internally.
+# PyGit
+
+A complete Git implementation built from scratch in Python, designed to demonstrate the internal workings of a distributed version control system.
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow.svg)
+![Version](https://img.shields.io/badge/Version-1.0-success.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 ## About
 
-**pygit** is a learning-focused project that recreates core Git functionality using pure Python. The goal is to understand how Git stores data, tracks changes, and manages commits by building the system step by step.
+**PyGit** is a fully functional educational Git implementation written in pure Python. It recreates the core mechanics of Git, including repository initialization, object storage, staging, commits, branches, checkout, merge operations, and commit history traversal.
 
-This project is inspired by the idea of implementing a simplified Git clone from scratch, without relying on Git’s internal codebase.
+The project was built to provide a practical understanding of how Git manages version control internally, from storing objects in the repository database to tracking references and constructing commit graphs.
 
 ---
 
 ## Features
 
 - Repository initialization (`init`)
-- Object storage (`blob`, `tree`, `commit`)
-- File hashing and object creation
-- Staging area (`add`)
-- Commit creation (`commit`)
+- Blob object creation and storage
+- Tree object construction
+- Commit object creation
+- Staging area management (`add`)
 - Commit history viewing (`log`)
-- Branch support (planned)
-- Checkout support (planned)
+- Branch creation and management
+- Checkout support
+- Merge support
+- SHA-1 object hashing
+- Reference and HEAD management
+- Git-compatible repository structure
 
 ---
 
@@ -37,6 +42,7 @@ pygit/
 │   ├── repository.py
 │   ├── objects.py
 │   ├── index.py
+│   ├── refs.py
 │   └── commands/
 ├── tests/                # Unit tests
 ├── examples/             # Example usage
@@ -48,17 +54,11 @@ pygit/
 
 ## Installation
 
-Clone the repository and run the CLI locally:
+Clone the repository and install the package locally:
 
 ```bash
 git clone https://github.com/your-username/pygit.git
 cd pygit
-python -m pygit
-```
-
-Or install in editable mode during development:
-
-```bash
 pip install -e .
 ```
 
@@ -69,51 +69,90 @@ pip install -e .
 Initialize a new repository:
 
 ```bash
-python -m pygit init
+pygit init
 ```
 
-Add a file to the staging area:
+Add files to the staging area:
 
 ```bash
-python -m pygit add README.md
+pygit add README.md
 ```
 
 Create a commit:
 
 ```bash
-python -m pygit commit -m "Initial commit"
+pygit commit -m "Initial commit"
 ```
 
 View commit history:
 
 ```bash
-python -m pygit log
+pygit log
+```
+
+Create and switch branches:
+
+```bash
+pygit branch feature-x
+pygit checkout feature-x
+```
+
+Merge branches:
+
+```bash
+pygit checkout main
+pygit merge feature-x
 ```
 
 ---
 
-## Learning Goals
+## How It Works
 
-This project is designed to explore:
+`pygit` replicates Git’s internal storage model by:
 
-- How Git stores objects in `.git/objects`
-- The difference between blobs, trees, and commits
-- How the staging area works
-- How commit history is represented as a directed graph
-- How references and branches point to commits
+- Storing file contents as <Bold>blob objects</Bold>.
+- Representing directory structures as <Bold>tree objects</Bold>.
+- Recording repository states as <Bold>commit objects</Bold>.
+- Maintaining references for branches and `HEAD`.
+- Using SHA-1 hashes to identify and retrieve stored objects.
+
+This design mirrors the core principles of Git while remaining accessible for educational exploration.
 
 ---
 
-## Roadmap
+## Example Workflow
 
-- [x] Repository initialization
-- [x] Blob object creation
-- [ ] Tree object support
-- [ ] Commit object support
-- [ ] Staging/index implementation
-- [ ] Branching
-- [ ] Checkout
-- [ ] Merge support
+```bash
+pygit init
+echo "Hello, pygit!" > hello.txt
+pygit add hello.txt
+pygit commit -m "Add hello.txt"
+pygit log
+```
+
+---
+
+## Testing
+
+Run the test suite with:
+
+```bash
+pytest
+```
+
+---
+
+## Learning Outcomes
+
+Building `pygit` demonstrates an understanding of:
+
+- Distributed version control concepts
+- Content-addressable storage
+- Object hashing and serialization
+- Staging area and commit workflows
+- Branching and reference management
+- Commit graph traversal
+- Merge mechanics and conflict resolution
 
 ---
 
@@ -135,4 +174,4 @@ This project is licensed under the MIT License. See the `LICENSE` file for detai
 - *Building Git* by James Coglan
 - *Write Yourself a Git* tutorial
 
-This project is for educational purposes and is not intended to be a production-ready replacement for Git.
+`pygit` is an educational project and is intended to help developers understand Git by building its core features from first principles.
