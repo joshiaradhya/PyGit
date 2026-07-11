@@ -156,18 +156,6 @@ Building `pygit` demonstrates an understanding of:
 
 ---
 
-## Contributing
-
-Contributions, suggestions, and discussions are welcome. Feel free to open an issue or submit a pull request.
-
----
-
-## License
-
-This project is licensed under the MIT License. See the `LICENSE` file for details.
-
----
-
 ## Acknowledgements
 
 - Git’s official documentation
